@@ -146,6 +146,7 @@ struct RootView: View {
 }
 
 struct HomeView: View {
+    @State private var appGroupReadWriteStatus = "Not tested"
     let installedIDs: Set<String>
     let onSelect: (ModuleInfo) -> Void
     private let modules = ModuleInfo.catalog
@@ -565,7 +566,6 @@ struct SettingsView: View {
     @State private var isImportingPairingFile = false
     @State private var pairingMessage: String?
     @State private var showRemovePairingConfirmation = false
-    @State private var appGroupReadWriteStatus = "Not tested"
     @StateObject private var pairingController = PairingController.shared
     private let device = PrimitiveDeviceProfile.current
 
