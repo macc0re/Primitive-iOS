@@ -356,9 +356,6 @@ struct HomeView: View {
         }
         .navigationTitle("Home")
         .task {
-            if appGroupReadWriteStatus == "Not tested" {
-                appGroupReadWriteStatus = PrimitiveWorseQueryRuntime.verifyAppGroupReadWrite()
-            }
             while !Task.isCancelled {
                 vpnMonitor.refresh()
                 do {
@@ -561,6 +558,7 @@ struct ModuleListView: View {
 
 struct SettingsView: View {
     @AppStorage("primitive.exploit.selection") private var selectedExploit = "worse_query"
+    @State private var appGroupReadWriteStatus = "Not tested"
     @StateObject private var vpnMonitor = LocalVPNMonitor()
     @State private var pairingFileName = PairingRecordStore.storedFileName()
     @State private var isImportingPairingFile = false
@@ -741,6 +739,9 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .task {
+            if appGroupReadWriteStatus == "Not tested" {
+                appGroupReadWriteStatus = PrimitiveWorseQueryRuntime.verifyAppGroupReadWrite()
+            }
             while !Task.isCancelled {
                 vpnMonitor.refresh()
                 do {
