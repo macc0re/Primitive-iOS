@@ -355,6 +355,9 @@ struct HomeView: View {
         }
         .navigationTitle("Home")
         .task {
+            if appGroupReadWriteStatus == "Not tested" {
+                appGroupReadWriteStatus = PrimitiveWorseQueryRuntime.verifyAppGroupReadWrite()
+            }
             while !Task.isCancelled {
                 vpnMonitor.refresh()
                 do {
@@ -562,6 +565,7 @@ struct SettingsView: View {
     @State private var isImportingPairingFile = false
     @State private var pairingMessage: String?
     @State private var showRemovePairingConfirmation = false
+    @State private var appGroupReadWriteStatus = "Not tested"
     @StateObject private var pairingController = PairingController.shared
     private let device = PrimitiveDeviceProfile.current
 
@@ -714,6 +718,7 @@ struct SettingsView: View {
                 LabeledContent("OS build", value: preflight.buildSummary)
                 LabeledContent("Build verification", value: preflight.buildVerificationStatus)
                 LabeledContent("Runtime integration", value: preflight.runtimeStatus)
+                LabeledContent("App Group read/write", value: appGroupReadWriteStatus)
                 Text("Declared range: \(preflight.exploit.declaredSupport)")
                     .font(.caption)
                     .foregroundStyle(.secondary)

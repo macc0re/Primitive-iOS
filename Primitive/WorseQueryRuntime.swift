@@ -57,6 +57,34 @@ enum PrimitiveWorseQueryRuntime {
         appGroupContainerURL != nil
     }
 
+    /// Writes, reads, verifies, and removes a uniquely named temporary file
+    /// in the App Group root. Does not touch Library/Caches or user data.
+    static func verifyAppGroupReadWrite() -> String {
+        guard let containerURL = appGroupContainerURL else {
+            return "App Group unavailable — read/write test skipped"
+        }
+
+        let fileURL = containerURL.appendingPathComponent(
+            ".primitive-diagnostic-\\(UUID().uuidString)",
+            isDirectory: false
+        )
+        let marker = Data("Primitive App Group diagnostic".utf8)
+
+        do {
+            try marker.write(to: fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            defer { try? FileManager.default.removeItem(at: fileURL) }
+
+            let readBack = try Data(contentsOf: fileURL)
+            guard readBack == marker else {
+                return "Read/write test failed — data mismatch"
+            }
+            return "Read/write test passed — temporary file removed"
+        } catch {
+            try? FileManager.default.removeItem(at: fileURL)
+            return "Read/write test failed — \\(error.localizedDescription)"
+        }
+    }
+
     /// This is deliberately conservative: the upstream PoC removes Library/Caches.
     /// A non-empty, missing, or unreadable directory must never be passed to it.
     static var isControlledProbePreflightClear: Bool {
