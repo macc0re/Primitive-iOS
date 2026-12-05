@@ -147,8 +147,6 @@ struct RootView: View {
 
 struct HomeView: View {
     @State private var appGroupReadWriteStatus = "Not tested"
-    @State private var appGroupAvailabilityStatus = "Not checked"
-    @State private var cachesDirectoryStatus = "Not checked"
     let installedIDs: Set<String>
     let onSelect: (ModuleInfo) -> Void
     private let modules = ModuleInfo.catalog
@@ -561,6 +559,8 @@ struct ModuleListView: View {
 struct SettingsView: View {
     @AppStorage("primitive.exploit.selection") private var selectedExploit = "worse_query"
     @State private var appGroupReadWriteStatus = "Not tested"
+    @State private var appGroupAvailabilityStatus = "Not checked"
+    @State private var cachesDirectoryStatus = "Not checked"
     @StateObject private var vpnMonitor = LocalVPNMonitor()
     @State private var pairingFileName = PairingRecordStore.storedFileName()
     @State private var isImportingPairingFile = false
