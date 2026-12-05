@@ -45,6 +45,16 @@ enum PrimitiveWorseQueryRuntime {
         }
     }
 
+    static var cachesDirectoryStatus: String {
+        cachesInspection
+    }
+
+    static var appGroupAvailabilityStatus: String {
+        appGroupContainerURL == nil
+            ? "Unavailable — signing entitlement not effective"
+            : "Available"
+    }
+
     static var appGroupStatus: String {
         guard let containerURL = appGroupContainerURL else {
             return "App Group unavailable — signing entitlement not effective"
