@@ -16,6 +16,17 @@ extension View {
     }
 }
 
+extension View {
+    @ViewBuilder
+    func primitiveMinimizableTabBar() -> some View {
+        if #available(iOS 26.0, *) {
+            self.tabBarMinimizeBehavior(.onScrollDown)
+        } else {
+            self
+        }
+    }
+}
+
 enum PrimitiveTab: String, CaseIterable, Identifiable {
     case home = "Home"
     case store = "Store"
@@ -68,6 +79,7 @@ struct RootView: View {
                             .tag(tab)
                     }
                 }
+                .primitiveMinimizableTabBar()
                 .toolbarBackground(.automatic, for: .tabBar)
             }
         }
@@ -740,9 +752,6 @@ struct SettingsView: View {
             Section("About") {
                 LabeledContent("Developer", value: "Mac.Core")
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            Color.clear.frame(height: 88)
         }
         .navigationTitle("Settings")
         .task {
