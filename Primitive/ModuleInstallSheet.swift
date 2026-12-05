@@ -108,6 +108,7 @@ struct ModuleInstallSheet: View {
         switch module.id {
         case "gestalt-tweaks": GestaltTweaksView()
         case "passcode-studio": PasscodeStudioView()
+        case "icon-studio": IconStudioView()
         default:
             VStack(spacing: 14) {
                 Image(systemName: module.symbol).font(.system(size: 42)).foregroundStyle(.tint)
