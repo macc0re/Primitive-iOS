@@ -147,6 +147,8 @@ struct RootView: View {
 
 struct HomeView: View {
     @State private var appGroupReadWriteStatus = "Not tested"
+    @State private var appGroupAvailabilityStatus = "Not checked"
+    @State private var cachesDirectoryStatus = "Not checked"
     let installedIDs: Set<String>
     let onSelect: (ModuleInfo) -> Void
     private let modules = ModuleInfo.catalog
@@ -717,6 +719,8 @@ struct SettingsView: View {
                 LabeledContent("Build verification", value: preflight.buildVerificationStatus)
                 LabeledContent("Runtime integration", value: preflight.runtimeStatus)
                 LabeledContent("App Group read/write", value: appGroupReadWriteStatus)
+                LabeledContent("App Group access", value: appGroupAvailabilityStatus)
+                LabeledContent("App Group Caches", value: cachesDirectoryStatus)
                 Text("Declared range: \(preflight.exploit.declaredSupport)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -739,6 +743,8 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .task {
+            appGroupAvailabilityStatus = PrimitiveWorseQueryRuntime.appGroupAvailabilityStatus
+            cachesDirectoryStatus = PrimitiveWorseQueryRuntime.cachesDirectoryStatus
             if appGroupReadWriteStatus == "Not tested" {
                 appGroupReadWriteStatus = PrimitiveWorseQueryRuntime.verifyAppGroupReadWrite()
             }
