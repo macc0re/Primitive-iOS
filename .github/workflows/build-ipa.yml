@@ -52,6 +52,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Verify worse_query native symbols (without executing the PoC)
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Primitive.app"
+          test -d "$APP_PATH"
+          EXECUTABLE="$APP_PATH/Primitive"
+          test -f "$EXECUTABLE"
+          xcrun nm -gU "$EXECUTABLE" | grep -q ' _worse_query$'
+          xcrun nm -gU "$EXECUTABLE" | grep -q ' _worse_query_release$'
+          echo "Both worse_query C symbols are linked into Primitive. No PoC function was executed."
+
       - name: Package unsigned IPA
         run: |
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Primitive.app"
