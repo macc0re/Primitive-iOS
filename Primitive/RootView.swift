@@ -741,6 +741,7 @@ struct SettingsView: View {
                 LabeledContent("Developer", value: "Mac.Core")
             }
         }
+        .safeAreaPadding(.bottom, 76)
         .navigationTitle("Settings")
         .task {
             appGroupAvailabilityStatus = PrimitiveWorseQueryRuntime.appGroupAvailabilityStatus
